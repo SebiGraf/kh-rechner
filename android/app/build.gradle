@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+def nummer = (System.getenv('KH_BUILD') ?: '1').toInteger()
+def schluessel = System.getenv('KH_KEYSTORE')
+
+android {
+    namespace 'at.khrechner.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'at.khrechner.app'
+        minSdk 26
+        targetSdk 34
+        versionCode nummer
+        versionName "1.${nummer}"
+    }
+    signingConfigs {
+        if (schluessel) fest {
+            storeFile file(schluessel)
+            storePassword System.getenv('KH_PASSWORT')
+            keyAlias 'kh-rechner'
+            keyPassword System.getenv('KH_PASSWORT')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (schluessel) signingConfig signingConfigs.fest
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+    // Die App zeigt genau die Dateien der Web-App aus docs/
+    sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('web').get().asFile]
+}
+
+tasks.register('webKopieren', Sync) {
+    from(rootProject.file('../docs')) { exclude 'sw.js', '.nojekyll' }
+    into layout.buildDirectory.dir('web/www')
+}
+tasks.named('preBuild') { dependsOn 'webKopieren' }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.13.1'
+}

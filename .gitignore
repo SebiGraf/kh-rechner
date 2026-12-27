@@ -1,0 +1,10 @@
+/KH-Rechner.html
+/docs/sw.js
+/ergebnis/
+.gradle/
+build/
+local.properties
+__pycache__/
+*.p12
+*.jks
+*.keystore
