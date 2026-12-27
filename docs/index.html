@@ -58,7 +58,7 @@ label{font-weight:600;font-size:14px;display:grid;gap:4px}
 .srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.srow label{grid-column:1/-1;margin-bottom:-4px}#scan{display:flex;align-items:center;gap:7px;min-height:54px;padding:8px 12px}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}.seg button{border-radius:0;min-width:58px;padding:8px 12px}.seg button[aria-pressed=true]{background:var(--beet);color:#fff}
 @media(max-width:480px){#list li{grid-template-columns:minmax(0,1fr) 78px 44px}#list li>span:first-child{grid-column:1/-1}#list li>.g{width:120px}}@media(max-width:359px){#scan{font-size:0;gap:0}#port{flex-wrap:wrap}}
-#eatbox{margin-top:12px}#sum .r{margin-left:auto}#eatbox p b{font-size:20px}.warn{font-weight:600}#sum .warn{width:100%;color:#ffe08a}
+#eatbox{margin-top:16px}#rezept:has(#eatbox input:focus) #sum{position:static}#ate{width:100%;border-top:1px solid #ffffff40;padding-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}#ate p{width:100%}#ate b{font-size:34px;line-height:1.1;color:var(--sun);font-variant-numeric:tabular-nums}#ate span{margin-left:auto;font-size:15px}#sum .r{margin-left:auto}#eatbox p b{font-size:20px}.warn{font-weight:600}#sum .warn{width:100%;color:#ffe08a}
 #cam{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;margin-top:14px}#cam video{width:100%;height:100%;object-fit:cover;display:block}#cam::after{content:"";position:absolute;inset:22% 9%;border:3px solid var(--sun);border-radius:12px;pointer-events:none}#cam button{position:absolute;right:8px;bottom:8px;background:#2a0d18cc;color:#fff}
 .empty{background:var(--tint);border-radius:14px;padding:22px 16px;margin-top:12px}
 #sum{position:sticky;bottom:0;background:var(--beet);color:#fff;border-radius:16px 16px 0 0;padding:14px 16px;margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 16px}
@@ -86,10 +86,11 @@ label{font-weight:600;font-size:14px;display:grid;gap:4px}
 <input type="file" id="nfc" accept="image/*" capture="environment" hidden><input type="file" id="nfp" accept="image/*" hidden>
 <div class="head" style="margin-top:24px"><h2>Mein Rezept</h2></div>
 <ul id="list"></ul>
-<p class="empty" id="empty">Noch leer. Such oben eine Zutat oder scann den Strichcode, gib die Menge ein und füg sie hinzu. Die Summe rechnet hier mit.</p>
+<p class="empty" id="empty">Noch leer. Such oben eine Zutat oder scann den Strichcode, gib die Menge ein und füg sie hinzu. Zutaten ohne Kohlenhydrate wie Wasser oder Fleisch kannst du weglassen.</p>
+<div class="box" id="eatbox" hidden><b>Nur einen Teil gegessen?</b><small>Wieg das ganze fertige Gericht ohne Topf, also mit Wasser, Fleisch und allem anderen ohne Kohlenhydrate. Diese Zutaten musst du oben nicht eintragen.</small><div class="two"><label for="cooked">Gesamtgewicht<span class="g"><input id="cooked" inputmode="decimal" autocomplete="off"><i>g</i></span></label><label for="eat">Davon gegessen<span class="g"><input id="eat" inputmode="decimal" autocomplete="off"><i>g</i></span></label></div><p id="eatr" role="status" hidden></p></div>
 <div id="sum"><div><p>Kohlenhydrate gesamt</p><strong id="tot">0 g</strong></div><p class="r"><span id="ke"></span><br><span id="wt"></span></p>
+<div id="ate" hidden><p>Davon gegessen</p><b id="atev"></b><span id="atek"></span></div>
 <div id="port"><label for="portions" style="font-size:15px">Portionen</label><input id="portions" inputmode="numeric" value="1"><b id="pp"></b></div><p class="warn" id="sw" hidden></p></div>
-<div class="box" id="eatbox" hidden><b>Gegessene Menge</b><div class="two"><label for="cooked">Fertiges Gericht in g<input id="cooked" inputmode="decimal" autocomplete="off"></label><label for="eat">Davon gegessen in g<input id="eat" inputmode="decimal" autocomplete="off"></label></div><p id="eatr" role="status"></p></div>
 <div class="acts"><button class="go" id="save">Rezept speichern</button><button class="quiet" id="clear">Rezept leeren</button></div>
 <div id="savedbox" hidden><h2>Gespeicherte Rezepte</h2><ul id="saved" class="rl"></ul></div>
 <div id="histbox" style="margin-top:26px" hidden><h2>Letzte Rezepte</h2><small>Geleerte und ersetzte Rezepte bleiben hier 7 Tage.</small><ul id="hist" class="rl"></ul></div>
@@ -1045,11 +1046,8 @@ const eaten=t=>{const c=S.set?.cooked,e=S.set?.eat;return c>0&&e>0&&e<=c?t*e/c:n
 function sum(){const a=items().map(x=>x[1]),t=total(a),p=Math.max(1,num($('portions').value)||1),w={g:0,ml:0};let big=null;
  for(const i of a){const f=val(i),u=iu(i,f),v=conv(i.g||0,f.unit,u);w[u]+=v;if(v>BIG)big??=`${f.name}: ${fmt(v)} ${u} ist sehr viel. Stimmt die Menge?`}
  $('tot').textContent=fmt(t)+' g';$('ke').textContent=`${fmt(t/10)} KE · ${fmt(t/12)} BE`;$('wt').textContent=(w.ml?(w.g?fmt(w.g)+' g + ':'')+fmt(w.ml)+' ml':fmt(w.g)+' g')+(w.ml&&w.g?'':' Zutaten');$('pp').textContent=`${fmt(t/p)} g KH je Portion`;
- const c=num($('cooked').value),e=num($('eat').value),r=$('eatr'),bad=x=>x!==null&&!(x>0);r.className='';
- if(bad(c)||bad(e)){r.className='err';r.textContent='Bitte Zahlen größer als 0 eingeben.'}
- else if(c&&e&&e>c){r.className='err';r.textContent='Gegessen ist mehr als das ganze Gericht. Bitte prüfen.'}
- else if(c&&e){const k=t*e/c;r.innerHTML=`<b>${fmt(k)} g</b> Kohlenhydrate gegessen<br>${fmt(k/10)} KE · ${fmt(k/12)} BE`}
- else r.innerHTML='<small>Fertiges Gericht ohne Topf wiegen, dann deinen Teller. Das ist genauer als Portionen.</small>';
+ const c=num($('cooked').value),e=num($('eat').value),bad=x=>x!==null&&!(x>0),m1=bad(c)||bad(e)?'Bitte Zahlen größer als 0 eingeben.':c&&e&&e>c?'Gegessen ist mehr als das Gesamtgewicht. Bitte prüfen.':'',on=!m1&&!!c&&!!e,k=on?t*e/c:0;
+ $('eatr').hidden=!m1;$('eatr').className='err';$('eatr').textContent=m1;$('ate').hidden=!on;$('port').hidden=on;$('atev').textContent=fmt(k)+' g KH';$('atek').textContent=`${fmt(k/10)} KE · ${fmt(k/12)} BE`;
  const m=big||(!(c&&e)&&t/p>200?'Über 200 g KH je Portion. Stimmen Mengen und Portionen?':'');$('sw').hidden=!m;$('sw').textContent=m}
 function recipe(){const a=items(),act=document.activeElement?.id;const keep=$('list').contains(document.activeElement)?document.activeElement.value:null;
  $('list').innerHTML=a.map(([id,i])=>{const f=val(i),u=iu(i,f),two=dual(f);return`<li><span><b>${esc(f.name)}</b>${isT(i)?`<label class="tk"><input id="k-${esc(id)}" data-k="${esc(id)}" inputmode="decimal" autocomplete="off" aria-label="Kohlenhydrate je 100 ${esc(f.unit)}, ${esc(f.name)}" value="${esc(inp(f.per>0?1000/f.per:0))}"><span>g KH je 100 ${esc(f.unit)}</span></label>`:`<small>${dens(f)}${String(i.food).startsWith('f-')&&!FM.get(i.food)?.changed?' · Schätzwert':''}</small>`}</span><span class="g${two?' two-u':''}"><input id="g-${esc(id)}" data-g="${esc(id)}" inputmode="decimal" autocomplete="off" aria-label="Menge ${esc(f.name)}" value="${esc(inp(conv(i.g,f.unit,u)))}">${two?`<button data-u="${esc(id)}" aria-label="${esc(f.name)}: Einheit ${u}, auf ${u==='g'?'ml':'g'} wechseln">${u}</button>`:`<i>${esc(f.unit)}</i>`}</span><span class="kh">${fmt(kh(i.g,f.per))} g</span><button data-del="${esc(id)}" aria-label="${esc(f.name)} entfernen">×</button></li>`}).join('');

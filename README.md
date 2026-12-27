@@ -22,7 +22,7 @@ Nach dem ersten Öffnen läuft alles auch ohne Internet.
 - Nährwerttabelle fotografieren: liest die Kohlenhydrate je 100 g und je Portion in lateinischer, griechischer und kyrillischer Schrift. Den gelesenen Wert immer mit der Packung vergleichen.
 - österreichische Speisen als Richtwerte aus Standardrezepten
 - eigene Produkte und Rezepte speichern, sichern und weitergeben
-- gegessene Menge aus dem Gewicht des fertigen Gerichts berechnen
+- Gesamtgewicht des fertigen Gerichts und gegessene Menge eingeben: Die App berechnet die gegessenen Kohlenhydrate. Zutaten ohne Kohlenhydrate wie Wasser oder Fleisch muss man nicht eintragen.
 
 ## Datenschutz
 

@@ -18,6 +18,8 @@ if (process.argv[2] === '1') {
   }
   await js(`(()=>{const $=i=>document.getElementById(i);$('tc').checked=true;$('tk').value='50';$('tg').value='30';$('tmp').requestSubmit()})()`);
   soll('Summe', await text('tot'), (await text('tot')) === '15 g');
+  await js(`(()=>{for(const[i,v]of[['cooked','600'],['eat','200']]){const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}})()`);
+  soll('Gegessen', await text('atev'), (await text('atev')) === '5 g KH');
   await new Promise(r => setTimeout(r, 1500));
 } else soll('Nach Neustart gespeichert', await text('tot'), (await text('tot')) === '15 g');
 ws.close();
