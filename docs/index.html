@@ -47,7 +47,7 @@ label{font-weight:600;font-size:14px;display:grid;gap:4px}
 #list{list-style:none;margin:10px 0 0;padding:0}
 #list li{display:grid;grid-template-columns:minmax(0,1fr) 92px 78px 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
 .tk{display:inline-flex;align-items:center;gap:6px;font-weight:400}.tk span{white-space:nowrap}.tk input{width:62px;min-height:40px;text-align:right;padding:4px 8px}
-#tmpo{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}#tmp{margin-top:10px;gap:12px}#tf label{align-content:end}#tf label:last-child:nth-child(3){grid-column:1/-1}#tf:has(#tpw[hidden]) label:last-child{grid-column:auto}
+#newr,#tmpo{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}#tmp{margin-top:10px;gap:12px}#tf label{align-content:end}#tf label:last-child:nth-child(3){grid-column:1/-1}#tf:has(#tpw[hidden]) label:last-child{grid-column:auto}
 .chk{display:flex;align-items:center;gap:10px;font-size:16px}.chk input{width:24px;min-height:24px;flex:none;accent-color:var(--beet)}
 .nr{display:grid;gap:8px}.nr img{width:100%;max-height:170px;object-fit:contain;background:#fff;border:1.5px solid var(--line);border-radius:10px}.nr progress{width:100%;accent-color:var(--beet)}.nr:empty{display:none}
 #list b{display:block;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
@@ -73,6 +73,7 @@ label{font-weight:600;font-size:14px;display:grid;gap:4px}
 <section id="rezept">
 <div id="find"><div class="srow"><label for="q">Speise oder Zutat suchen</label><input id="q" type="search" autocomplete="off" placeholder="z. B. Haferflocken"><button class="go" id="scan" aria-label="Strichcode scannen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10.5 8v8M13.5 8v8M17 8v8"/></svg>Strichcode</button></div><ul class="hits" id="hits" hidden></ul></div>
 <div id="pick" hidden></div>
+<button class="line" id="newr" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Eigenes Produkt anlegen</button>
 <button class="line" id="tmpo" type="button" aria-expanded="false" aria-controls="tmp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Nährwerttabelle scannen</button>
 <form id="tmp" class="box" novalidate hidden><div class="head" style="flex-wrap:nowrap"><h2 style="font-size:20px">Zutat von der Packung</h2><button class="quiet" id="tmpx" type="button" style="padding-inline:4px">Schließen</button></div>
 <div class="two"><button class="go" type="button" id="ncam">Fotografieren</button><button class="line" type="button" id="npic">Bild auswählen</button></div>
@@ -1113,6 +1114,7 @@ $('bfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
  const c=Object.entries(x.docs).filter(([k,d])=>/^[pr]-[A-Za-z0-9-]{1,120}$/.test(k)&&(d?.kind==='p'?k[0]==='p'&&okP(d):d?.kind==='r'&&k[0]==='r'&&okR(d)));
  if(!c.length)throw 0;const u=put(c);draw();toast(c.length+(c.length===1?' Eintrag':' Einträge')+' übernommen',u)}catch{toast('Diese Datei ist keine KH-Rechner-Sicherung')}};
 $('restore').onclick=()=>{const u=put(gone().map(k=>[k,null]));draw();toast('Produkte zurückgeholt',u)};
+$('newr').onclick=()=>{const q=$('q').value.trim(),c=/^\d{8,}$/.test(q);edit(null,c?'':q,c?q:'');fromQ=true};
 $('eca').onclick=()=>$('ed').close();$('rca').onclick=()=>$('rd').close();$('ed').addEventListener('close',()=>lastK=false);
 
 // ---- Bedienung
