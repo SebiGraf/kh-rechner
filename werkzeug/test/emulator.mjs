@@ -8,7 +8,7 @@ const soll = (was, ist, ok) => { console.log((ok ? 'OK   ' : 'FEHLER ') + was + 
 const text = i => js(`document.getElementById('${i}').textContent`);
 console.log(await js('navigator.userAgent'));
 if (process.argv[2] === '1') {
-  soll('Produkte', await text('cnt'), /24897/.test(await text('cnt')));
+  soll('Produkte', await text('cnt'), /25176/.test(await text('cnt')));
   soll('Brücke für Sicherung', await js('typeof KHApp?.save'), true);
   soll('Kein Netz', await js(`fetch('https://example.com',{mode:'no-cors'}).then(()=>'erreichbar',()=>'gesperrt')`), await js(`fetch('https://example.com',{mode:'no-cors'}).then(()=>0,()=>1)`) === 1);
   for (const [datei, wert] of [['tabelle-de-fr-it.jpg', '61'], ['tabelle-el.jpg', '42,3']]) {

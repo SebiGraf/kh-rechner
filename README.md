@@ -31,6 +31,7 @@ Eingaben, Rezepte und Fotos bleiben auf dem Gerät. Die Android-App hat keine In
 ## Daten und Lizenzen
 
 - **BLS 4.0:** Max Rubner-Institut (2025), Bundeslebensmittelschlüssel, Version 4.0, [DOI 10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Übernommen sind Name und verfügbare Kohlenhydrate (`docs/bls.json`).
+- **KE-Tabellen:** [VDBD 2017](https://www.diabetesde.org/system/files/documents/kh-tabelle_quelle_vdbd_2017.pdf), [STADA 2017](https://www.stada.de/media/lagpa2zj/kh_be_umrechnungstabelle_mit_beschnitt.pdf) und [B. Braun 2012](https://de.scribd.com/document/175377989/9995678-BE-Tabelle-OPM-03-12-pdf), zusammen 279 Einträge. Die Rechte liegen bei den Herausgebern. Steht eine Speise in mehreren Tabellen, gilt der Mittelwert.
 - **Open Food Facts:** [Open Food Facts](https://world.openfoodfacts.org), [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/), Stand 23. Dezember 2026. Bearbeitet: Österreich-Auswahl, widersprüchliche Einträge entfernt, doppelte zusammengefasst. Die bearbeitete Datenbank `docs/off.json` steht ebenfalls unter der ODbL.
 - **Programmteile anderer:** siehe [LIZENZEN.md](LIZENZEN.md)
 

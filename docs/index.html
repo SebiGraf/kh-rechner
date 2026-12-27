@@ -114,7 +114,7 @@ dialog form{display:grid;gap:14px;margin-top:14px}.two{display:grid;grid-templat
 <div id="prods"></div>
 <button class="line" id="restore" style="margin-top:20px" hidden></button>
 <div class="box" style="margin-top:24px"><b>Sicherung</b><small>Eigene Produkte und Rezepte als Datei speichern, auf ein anderes Gerät übernehmen oder an andere Eltern weitergeben.</small><span style="display:flex;flex-wrap:wrap;gap:8px"><button class="line" id="bsave">Datei speichern</button><button class="line" id="bload">Datei laden</button></span><input type="file" id="bfile" accept=".json,application/json" hidden></div>
-<p class="src"><b>Der KH-Rechner berechnet Kohlenhydrate, keine Insulindosis.</b> Alle Werte sind Durchschnittswerte. Steht auf der Packung ein anderer Wert, gilt der. Achte auf roh oder gekocht. 1 KE = 10 g, 1 BE = 12 g Kohlenhydrate.<br><br><b>BLS:</b> Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0, Deutsche Nährstoffdatenbank, Karlsruhe, <a href="https://doi.org/10.25826/Data20251217-134202-0">DOI 10.25826/Data20251217-134202-0</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Übernommen sind Name und verfügbare Kohlenhydrate von 7108 Lebensmitteln (ohne Ballaststoffe, je 100 g essbarer Anteil), über das Datenpaket @thereforejs/foods.<br><br><b>Österreichische Spezialitäten:</b> Richtwerte aus eigenen Standardrezepten, gerechnet mit BLS-Werten der Zutaten und geschätztem Gewicht der fertigen Speise. Dein Rezept kann deutlich abweichen.<br><br><b>Packungsprodukte Österreich:</b> Rund 17.700 Produkte aus <a href="https://world.openfoodfacts.org">Open Food Facts</a>, Stand 23. Dezember 2026. <b>Freiwillige tragen diese Werte ein, und nicht alle wurden kontrolliert. Sie dienen nur als Schätzhilfe.</b> Vergleich sie vor dem Rechnen mit der Packung. Offensichtlich widersprüchliche Einträge sind aussortiert, gleiche zu einem Eintrag zusammengefasst. Die Daten stehen unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>, auch in dieser bearbeiteten Fassung. „Weicht ab“ heißt hier: Zum selben Produkt gibt es Einträge mit verschiedenen Werten.<br><br><b>Scanner:</b> Fotos bleiben auf deinem Gerät. Strichcodes liest zxing-wasm (MIT) mit zxing-cpp (Apache-2.0), Nährwerttabellen tesseract.js (Apache-2.0) mit Sprachdaten von Tesseract (Apache-2.0).<br><br><b>Projekt:</b> <a href="https://github.com/SebiGraf/kh-rechner">github.com/SebiGraf/kh-rechner</a>. Kein Medizinprodukt, ohne Gewähr.</p>
+<p class="src"><b>Der KH-Rechner berechnet Kohlenhydrate, keine Insulindosis.</b> Alle Werte sind Durchschnittswerte. Steht auf der Packung ein anderer Wert, gilt der. Achte auf roh oder gekocht. 1 KE = 10 g, 1 BE = 12 g Kohlenhydrate.<br><br><b>BLS:</b> Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0, Deutsche Nährstoffdatenbank, Karlsruhe, <a href="https://doi.org/10.25826/Data20251217-134202-0">DOI 10.25826/Data20251217-134202-0</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Übernommen sind Name und verfügbare Kohlenhydrate von 7108 Lebensmitteln (ohne Ballaststoffe, je 100 g essbarer Anteil), über das Datenpaket @thereforejs/foods.<br><br><b>Österreichische Spezialitäten:</b> Richtwerte aus eigenen Standardrezepten, gerechnet mit BLS-Werten der Zutaten und geschätztem Gewicht der fertigen Speise. Dein Rezept kann deutlich abweichen.<br><br><b>Packungsprodukte Österreich:</b> Rund 17.700 Produkte aus <a href="https://world.openfoodfacts.org">Open Food Facts</a>, Stand 23. Dezember 2026. <b>Freiwillige tragen diese Werte ein, und nicht alle wurden kontrolliert. Sie dienen nur als Schätzhilfe.</b> Vergleich sie vor dem Rechnen mit der Packung. Offensichtlich widersprüchliche Einträge sind aussortiert, gleiche zu einem Eintrag zusammengefasst. Die Daten stehen unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>, auch in dieser bearbeiteten Fassung. „Weicht ab“ heißt hier: Zum selben Produkt gibt es Einträge mit verschiedenen Werten.<br><br><b>Scanner:</b> Fotos bleiben auf deinem Gerät. Strichcodes liest zxing-wasm (MIT) mit zxing-cpp (Apache-2.0), Nährwerttabellen tesseract.js (Apache-2.0) mit Sprachdaten von Tesseract (Apache-2.0).<br><br><b>KE-Tabellen:</b> <a href="https://www.diabetesde.org/system/files/documents/kh-tabelle_quelle_vdbd_2017.pdf">VDBD 2017</a>, <a href="https://www.stada.de/media/lagpa2zj/kh_be_umrechnungstabelle_mit_beschnitt.pdf">STADA 2017</a> und <a href="https://de.scribd.com/document/175377989/9995678-BE-Tabelle-OPM-03-12-pdf">B. Braun 2012</a>. Steht eine Speise in mehreren, gilt der Mittelwert der Kohlenhydrate je Gramm. Bei STADA zählt der Mittelwert aus KHE und BE, bei B. Braun (10 bis 12 g je Einheit) rechnet die App mit 11 g. „Weicht ab“ heißt: Der höchste Wert liegt mehr als 50 % über dem niedrigsten.<br><br><b>Projekt:</b> <a href="https://github.com/SebiGraf/kh-rechner">github.com/SebiGraf/kh-rechner</a>. Kein Medizinprodukt, ohne Gewähr.</p>
 </section>
 </main>
 <dialog id="ed" aria-labelledby="edh"><h2 id="edh"></h2><form id="edf" novalidate>
@@ -319,12 +319,551 @@ return{scan:run,parse,kind,ocr,clean,cut,warm:()=>worker('deu')}})();
 </script>
 <script>
 {
-
-const CATS0=[];
+// Tabelle 1 (VDBD): Name | Menge mit 10 g KH | übliche Portion | Suchwörter | Einheit
+const TABLE={
+'Obst':`Ananas|140|1 Scheibe
+Apfel|90|1 kleiner
+Apfelsine|150|1 mittlere|Orange
+Aprikosen|110|2–3|Marillen
+Banane|70|½
+Birne|90|1 kleine
+Blau-/Heidelbeeren|140|7 EL|Schwarzbeeren Blaubeeren
+Brombeeren|140|8 EL
+Erdbeeren|160|10
+Feige|80|1
+Granatapfel|170|1
+Guave|170|1
+Himbeeren|150|8 EL
+Holunderbeeren|140|7 EL|Hollerbeeren
+Johannisbeeren, rot|140|7 EL|Ribisel
+Kakipflaume|70|1
+Kirschen|90|1 Portion
+Kiwi|110|1 große
+Kumquat|70|1
+Litschis|90|1 Portion
+Mandarinen|150|2
+Mango|110|1 Portion
+Melone|100|1 Portion
+Mirabellen|70|3
+Pampelmuse/Grapefruit|170|½
+Pfirsich|120|1
+Pflaumen|90|4|Zwetschken Zwetschgen
+Preiselbeeren|140|7 EL
+Quitte|140|1
+Stachelbeeren|120|6 EL
+Wasserkastanie|100|1 Portion
+Wassermelone|270|1 Portion
+Weintrauben|70|1 Dutzend`,
+'Milch und Milchprodukte':`Milch|200|1 Glas||ml
+Kefir|200|1 Glas||ml
+Joghurt|200|1 Glas||ml
+Buttermilch|200|1 Glas||ml`,
+'Brot und Backwaren':`Brötchen|20|½|Semmel Weckerl
+Knäckebrot|20|1–2 Scheiben = 15–25 g
+Pumpernickel|25|½ Scheibe
+Roggenvollkornbrot|25|½ Scheibe
+Vollkorntoast|25|1 Scheibe
+Weißbrot|20|1 Scheibe
+Weizenmischbrot|20|½ Scheibe
+Zwiebäcke|15|2|Zwieback
+Kräcker|15|5 Stück|Cracker
+Salzstangen|15|15 Stück|Soletti`,
+'Mehl, Teigwaren und Hülsenfrüchte':`Buchweizen|15|2 EL
+Cornflakes|15|2 EL
+Gerstenkörner|15|1 EL
+Gerstengraupen|15|1 EL|Rollgerste
+Grünkern|15|1 EL
+Haferkörner|15|1 EL
+Haferflocken|15|1 EL
+Hirse|15|1 EL
+Maismehl|15|1 EL
+Puddingpulver (Schoko)|15|1 EL
+Paniermehl|15|1 EL|Semmelbrösel Brösel
+Reis, roh|15|1 EL
+Reis, gekocht|45|2 EL
+Roggenmehl|15|1 EL
+Roggenkörner|15|1 EL
+Teigwaren, roh|15||Nudeln Pasta Spaghetti
+Teigwaren, gekocht|45||Nudeln Pasta Spaghetti
+Weizenkörner|15|1 EL
+Weizenmehl|15|1 EL
+Weizengries|15|1 EL|Grieß Weizengrieß`,
+'Kartoffelprodukte und Gemüse':`Kartoffel|65|1 hühnereigroße|Erdapfel Erdäpfel
+Kartoffelchips|25|
+Kartoffelpüreepulver|15|1 EL|Erdäpfelpüree
+Kartoffelpüree|75|2 EL|Erdäpfelpüree
+Kastanien/Maronen|30||Maroni
+Knödel|45|½
+Kroketten|35|2 Stück
+Maiskörner|65|3 EL|Kukuruz
+Maiskolben ohne Blätter|100||Kukuruz
+Pommes frites|35|1 Portion`,
+'Kuchen und Torten':`Apfelkuchen (Rührteig)|35|⅓ Stück
+Apfelstrudel|35|⅓ Stück
+Apfeltorte, gedeckt|35|⅓ Stück
+Bienenstich|30|⅓ Stück
+Bisquitrolle|20|½ Stück|Biskuitrolle Biskuitroulade
+Buttercremetorte|30|⅓ Stück
+Butterkuchen|20|½ Stück
+Christstollen|25|⅓ Stück
+Donauwelle|15|⅓ Stück
+Früchtekuchen|15|⅓ Stück
+Frankfurter Kranz|15|½ Stück
+Holländer Kirschschnitte|15|⅓ Stück
+Honigkuchen|15|⅓ Stück
+Käse-Sahne-Torte|40|⅓ Stück|Topfentorte
+Käsekuchen|50|⅓ Stück|Topfenkuchen
+Königskuchen|20|⅓ Stück
+Linzertorte|25|⅓ Stück
+Marmorkuchen|20|⅓ Stück
+Napfkuchen (Rührteig)|20|⅓ Stück|Gugelhupf
+Nusstorte|25|⅓ Stück
+Obstkuchen|30|⅓ Stück
+Obsttörtchen|30|⅓ Stück
+Rührkuchen|30|⅓ Stück
+Sachertorte|20|⅓ Stück
+Sahnetorte|30|⅓ Stück
+Schwarzwälder Kirschtorte|25|⅓ Stück
+Aachener Printen|20|1 Stück
+Amerikaner|20|¼
+Anisplätzchen|20|2
+Berliner|20|⅓|Krapfen
+Butterkekse, Hartkekse|15|3
+Dominosteine|20|1½
+Heidesand|15|3
+Elisen-, Nürnberger Lebkuchen|16|⅓
+Müslikekse|15|3
+Makronen|15|2½
+Nussecke|20|⅓
+Pfeffernüsse|20|2½
+Plunderstückchen mit Marzipan|20|⅓
+Rosinenschnecke|25|⅓
+Russisches Brot|20|3 Stück
+Schillerlocke mit Schlagsahne|30|⅔|Schaumrolle
+Spekulatius|20|2 Stück
+Spritzgebäck|20|2 Stück
+Vanillekipferl|20|2½
+Waffeln, frisch|30|⅓
+Windbeutel mit Sahne|20|⅔|Brandteigkrapfen
+Zimtsterne|15|1½`,
+'Schokolade, Schokoriegel und Pralinen':`After Eight, Nestlé|12|1½ Stück
+Bounty, Mars|15|½ Stück
+Duplo, Ferrero|18|1 Riegel
+Ferrero Küsschen|16|2 Stück
+Ferrero Rocher|25|2 Stück
+Hanuta, Ferrero|20|1 Stück
+Katzenzungen, Sarotti|25|3 Stück
+Kinder Bueno, Ferrero|15|1 Riegel
+Kinder Happy Hippo, Ferrero|15|1 Riegel
+Kinderschokolade, Ferrero|15|1½ Riegel
+Kitkat, Nestlé|15|1 Mini
+Lila Pause, Milka|15|½ Riegel
+Lion, Nestlé|15|⅓ Riegel
+Mars|12|¼ Riegel
+Marzipan|20|⅓
+Milchschnitte, Ferrero|25|1
+Milka Alpenmilch|25|1 Riegel|Schokolade
+Mon Cherié, Ferrero|20|2 Stück|Cheri
+Nugat|20|1|Nougat
+Nuts, Nestlé|25|⅓ Riegel
+Raffaelo, Ferrero|30|3 Stück|Raffaello
+Rolo, Nestlé|15|4 Stück
+Smarties, Nestlé|10|10 Stück
+Snickers, Mars|20|⅓ Riegel
+Toblerone, Mondelēz|16|2 Ecken
+Twix, Mars|15|½ Riegel
+Toffifee, August Storck|16|2 Stück
+Überraschungsei, Ferrero|20|1`,
+'Bonbons, Fruchtgummi und Lakritz':`Campino, August Storck|9|2 Stück
+Gummibärchen, Haribo|12|12 Stück
+Happy Cola, Haribo|12|3 Stück
+Kaugummi|10|5 Streifen
+Konfekt, Haribo|12|3 Stück
+Lakritzschnecken, Haribo|12|1 Stück
+Nimm 2, August Storck|12|2 Stück
+Pfötchen, Katjes Fassin|10|5 Stück
+Salzige Heringe, Katjes|10|3 Stück
+Tropenfrüchte, Katjes|12|3 Stück
+Werther’s Original|10|2 Stück|Werthers
+Yoghurt-Gums, Katjes|10|3 Stück|Joghurt`,
+'Eis und Eisspezialitäten':`Calippo, Langnese|50|½
+Capri, Langnese|50|1
+Cornetto Buttermilch, Langnese|35|½
+Cornetto Haselnuss, Langnese|30|½
+Cornetto Royal Erdbeer, Langnese|30|⅓
+Domino, Langnese|40|2
+Eiscafé mit Sahne|200|1 Glas|Eiskaffee|ml
+Eiskonfekt, Langnese|30|⅔
+Eisschokolade mit Sahne, Schokoeis und Trinkschoki|100|½ Glas||ml
+Ed von Schleck, Langnese|50|⅔
+Magnum Classic/Mandel/Weiß, Langnese|40|½
+Nogger, Langnese|35|⅔
+NoggerChoc, Langnese|33|½
+Riesenhappen, Langnese|30|1
+Speiseeis/Fruchteis|50|1 kleine Kugel`,
+'McDonald’s':`Apfeltasche|30|⅓
+Big Bacon und Eggs|65|⅓
+Big Mac|55|¼
+Cheeseburger|40|⅓
+Chicken McNuggets|100|6 Stück
+Doppel Cheeseburger|65|⅓
+Hamburger|35|⅓
+McChicken|40|¼
+McCroissant|45|½
+McRib|50|¼
+Pommes frites, mittelgroße Portion|25|¼`,
+'Burger King':`Big King Burger|65|⅓
+King Pommes, mittelgroße Portion|30|¼
+Hot Brownie mit Eis|20|⅕`,
+'Sushi':`Maki Sushi (Hosomaki)|25|3
+Nigiri Sushi|25|1`};
+// Speisen, die nur in Tabelle 2 oder 3 stehen: Name | übliche Portion | Suchwörter | Einheit
+const MORE={
+'Obst':`Johannisbeeren, schwarz||Ribisel
+Kirschen, sauer|12 Stück = 120 g|Weichseln
+Kaktusfeige (Opuntie)|1 Stück = 100 g`,
+'Trockenobst':`Apfel, getrocknet|1 Portion = 25 g
+Aprikosen, getrocknet|2–3 Stück = 25 g|Marillen Dörrmarillen
+Bananen, getrocknet|1 Portion = 25 g|Bananenchips
+Datteln, getrocknet|3–4 Stück = 25 g
+Feigen, getrocknet|1 Portion = 25 g
+Pflaumen, getrocknet|4 Stück = 25 g|Dörrpflaumen Dörrzwetschken
+Rosinen|3–4 geh. TL = 25 g|Sultaninen
+Trockenobst, gemischt`,
+'Milch und Milchprodukte':`Dickmilch|1 Glas = 200 g|Sauermilch
+Sahne-Joghurt mit Frucht|1 Becher = 150 g|Fruchtjoghurt Rahmjoghurt`,
+'Brot und Backwaren':`Croissant|1 Stück = 45 g|Kipferl
+Graubrot (Roggenbrot)|1 Scheibe = 45 g|Schwarzbrot
+Toastbrot (Weizen)|1 Scheibe = 25–30 g
+Fladenbrot`,
+'Mehl, Teigwaren und Hülsenfrüchte':`Amaranth|1 EL = 15 g
+Maisgrieß|1 EL = 15 g|Polenta
+Quinoa|1 Portion = 50 g
+Roggenvollkornmehl|1 EL = 15 g
+Weizenvollkornmehl|1 EL = 15 g
+Wildreis, roh|1 EL = 15 g
+Kartoffelstärke|1 EL = 15 g|Erdäpfelstärke Stärkemehl
+Maisstärke|1 EL = 15 g|Maizena Stärkemehl
+Reisstärke|1 EL = 15 g
+Sago/Tapioka|1 EL = 15 g
+Bohnen, weiß, trocken|1 Portion = 60 g
+Erbsen, trocken|1 Portion = 60 g
+Linsen, trocken|1 Portion = 60 g
+Hülsenfrüchte, roh|2 EL = 20–25 g|Bohnen Erbsen Linsen
+Hülsenfrüchte, gekocht|4 EL = 70–80 g|Bohnen Erbsen Linsen`,
+'Kartoffelprodukte und Gemüse':`Kartoffelpuffer/Reibekuchen|3 Stück = 180 g|Erdäpfelpuffer
+Erbsen, grün|3 EL = 80 g
+Mais, Konserve|1 Portion = 150 g|Kukuruz
+Rote Bete||Rote Rüben Rohnen`,
+'Nüsse':`Cashewnüsse
+Erdnüsse
+Haselnüsse
+Kokosnuss, frisch
+Mandeln
+Paranüsse
+Pistazien
+Walnüsse`,
+'Kuchen und Torten':`Biskuitrolle mit Erdbeersahne|1 Stück = 60 g|Biskuitroulade
+Hefezopf|1 Stück = 100 g|Germzopf Striezel
+Nusskuchen|1 Stück = 60 g
+Sandkuchen|1 Stück = 70 g
+Schokoladen-Sahnetorte|1 Stück = 120 g
+Streuselkuchen (Hefeteig)|1 Stück = 100 g
+Nussplätzchen|1 Stück = 10 g`,
+'Brotaufstriche, Zucker und Ketchup':`Honig|1 Portion = 20 g|Bienenhonig
+Konfitüre|1 Portion = 25 g|Marmelade
+Nuss-Nougat-Creme|1 Portion = 20 g|Nutella
+Zucker, weiß|1 geh. TL = 8 g|Kristallzucker Staubzucker
+Ketchup|2 EL = 40 g`,
+'Schokolade, Schokoriegel und Pralinen':`Vollmilchschokolade|1 Tafel = 100 g
+Vollmilch-Nuss-Schokolade|1 Tafel = 100 g
+Schokokuss|1 Stück = 20 g|Schwedenbombe
+Milky Way|½ Riegel = 15 g
+Müsliriegel|1 Riegel = 25 g
+Studentenfutter|1 Portion = 25 g`,
+'Eis und Eisspezialitäten':`Milcheis|1 Kugel = 40 g
+Sahneeis|1 Kugel = 40 g|Rahmeis
+Wassereis|1–2 Kugeln = 75 g`,
+'Getränke':`Apfelsaft|1 Glas = 200 ml||ml
+Orangensaft|1 Glas = 200 ml||ml
+Traubensaft|1 Glas = 200 ml||ml
+Grapefruitsaft|||ml
+Johannisbeersaft, rot, gezuckert||Ribiselsaft|ml
+Johannisbeersaft, schwarz, gezuckert||Ribiselsaft|ml
+Karottensaft|1 Glas = 200 ml||ml
+Rote-Bete-Saft||Rote-Rüben-Saft|ml
+Cola|1 kleine Flasche = 330 ml||ml
+Limonade|1 Glas = 200 ml|Kracherl|ml
+Milchtrunk (Banane, Erdbeer, Vanille)|1 Portion = 250 ml||ml
+Kakaotrunk 1,5 %|1 Portion = 250 ml||ml
+Likör|1 kleines Glas = 20 ml||ml
+Pils|1 Glas = 200 ml|Bier|ml
+Weizenbier|1 großes Glas = 500 ml|Bier|ml
+Rotwein|1 Glas = 200 ml||ml
+Weißwein|1 Glas = 200 ml||ml
+Sekt|1 Glas = 200 ml||ml`};
+// Tabelle 2 (STADA): Name | Menge KHE BE; weitere Sorten derselben Speise nach ;
+const T2=`Buttermilch|200 1 .7
+Dickmilch|200 1 .7;200 1 .8
+Joghurt|150 .5 .3;150 .5 .6;150 .5 .6
+Kefir|125 .5 .4;125 .5 .4;125 .5 .4
+Milch|200 1 .9;200 1 .9;200 1 1.2
+Sahne-Joghurt mit Frucht|150 2 2.4
+Brötchen|45 2 2
+Croissant|45 2 1.7
+Graubrot (Roggenbrot)|45 2 1.7
+Knäckebrot|10 .5 .6
+Pumpernickel|40 1.5 1.4
+Roggenvollkornbrot|50 2 1.7
+Toastbrot (Weizen)|30 1.5 1.6
+Weizenmischbrot|45 2 1.7
+Zwiebäcke|10 .5 .6
+Amaranth|15 1 .8
+Buchweizen|15 1 .9
+Cornflakes|30 2.5 2
+Gerstengraupen|15 1 .8
+Gerstenkörner|20 1.5 .8
+Grünkern|20 1.5 1.1
+Haferflocken|10 .5 .5
+Hirse|15 1 .8
+Maisgrieß|15 1 .9
+Paniermehl|10 .5 .7
+Quinoa|50 3 2.5
+Reis, gekocht|180 3.5 3.8
+Reis, roh|40 3 2.7
+Roggenvollkornmehl|15 1 .9
+Teigwaren, gekocht|150 4.5 4;150 3.5 3
+Teigwaren, roh|50 3.5 2.8
+Weizengries|15 1 .9
+Weizenkörner|20 1 1.1
+Weizenvollkornmehl|15 1 1.1
+Wildreis, roh|15 1 .9
+Kartoffelstärke|15 1 1.2
+Maisstärke|15 1.5 1.1
+Reisstärke|15 1.5 1.1
+Sago/Tapioka|15 1 1
+Kartoffel|240 3 3
+Kartoffelpüree|200 2.5 2.5
+Kartoffelpuffer/Reibekuchen|180 4 3.9
+Kroketten|150 3.5 3.3
+Pommes frites|150 5.5 4.5
+Ananas|125 1.5 1.3
+Apfel|125 1.5 1.2;150 2 1.5
+Apfelsine|125 1 .8;150 1.5 1.1
+Aprikosen|50 .5 .4
+Banane|100 2 1.8;150 3 2
+Birne|140 1.5 1.4
+Brombeeren|125 .5 .3
+Erdbeeren|125 1.5 .6
+Feige|40 .5 .5
+Granatapfel|125 2 1.9
+Guave|125 1 .7
+Blau-/Heidelbeeren|125 1 .9
+Himbeeren|125 .5 .5
+Holunderbeeren|125 1 .6
+Melone|150 2 .7
+Johannisbeeren, rot|125 1 .8
+Kakipflaume|125 2 1.9
+Kirschen|120 1.5 .9
+Kiwi|45 .5 .4
+Kumquat|125 2 1.6
+Litschis|125 2 1.7
+Mandarinen|40 .5 .3
+Mango|125 1.5 1.4
+Mirabellen|125 2 1.4
+Kaktusfeige (Opuntie)|100 .5 .8
+Pampelmuse/Grapefruit|125 1 .9
+Pfirsich|115 1 1.2
+Pflaumen|125 1.5 1
+Preiselbeeren|125 1 .6
+Quitte|150 1 1
+Stachelbeeren|125 1 .7
+Wassermelone|150 1 1
+Weintrauben|125 2 1.6
+Apfelsaft|200 2 1.8
+Orangensaft|200 2 1.5
+Traubensaft|200 3 2.6
+Apfel, getrocknet|25 1.5 1.3
+Aprikosen, getrocknet|25 1.5 1.1
+Bananen, getrocknet|25 1.5 1.4
+Datteln, getrocknet|25 1.5 1.5
+Feigen, getrocknet|25 1.5 1.4
+Pflaumen, getrocknet|25 1.5 1
+Rosinen|25 1.5 1.4
+Erbsen, grün|150 2 1.3
+Mais, Konserve|150 1.5 2.5
+Bohnen, weiß, trocken|60 2 1.7
+Erbsen, trocken|60 2.9 2.7
+Linsen, trocken|60 3 2.7
+Cashewnüsse|60 2 1.5
+Haselnüsse|60 .5 .5
+Kastanien/Maronen|60 2.4 1.9
+Pistazien|60 1.1 .9
+Walnüsse|60 .6 .5
+Apfelkuchen (Rührteig)|150 3 2.5
+Apfelstrudel|150 4 3.3
+Bienenstich|100 3.5 2.9
+Biskuitrolle mit Erdbeersahne|60 1.5 1.3
+Buttercremetorte|100 3.2 3
+Butterkuchen|100 4.5 3.8
+Christstollen|100 5.3 4.5
+Donauwelle|100 3.5 3
+Hefezopf|100 4.5 2.2
+Käsekuchen|100 3 2.5
+Marmorkuchen|70 3 3
+Napfkuchen (Rührteig)|70 3.1 2.8
+Nusskuchen|60 1.7 1.5
+Obstkuchen|150 4.1 3.4
+Rührkuchen|70 3.4 2.8
+Sandkuchen|70 3.4 3
+Schokoladen-Sahnetorte|120 3.2 3
+Schwarzwälder Kirschtorte|120 2.5 2.3
+Streuselkuchen (Hefeteig)|100 5.5 5
+Honig|20 1.5 1.3
+Konfitüre|25 1.5 1.3
+Nuss-Nougat-Creme|20 1.2 1
+Amerikaner|100 6.5 5.3
+Berliner|60 1.5 1.3
+Butterkekse, Hartkekse|25 1.5 1.3
+Müsliriegel|25 1.6 1.3
+Nussplätzchen|10 .5 .4
+Erdnüsse|60 .5 .4
+Kartoffelchips|25 1 1
+Kräcker|25 2 2
+Salzstangen|30 2.5 1.9
+Studentenfutter|25 1 .8
+Marzipan|75 3.7 3.1
+Schokokuss|20 1.5 1
+Vollmilch-Nuss-Schokolade|100 4.5 4.1
+Vollmilchschokolade|100 5.5 4.6
+Zucker, weiß|8 .8
+Speiseeis/Fruchteis|75 2 1.7
+Milcheis|75 1.7 1.5
+Wassereis|75 1.7 1.5
+Milchtrunk (Banane, Erdbeer, Vanille)|250 3.5 3.2
+Cola|330 3.5 2
+Limonade|200 2.4 2
+Kakaotrunk 1,5 %|250 2 1.3
+Likör|20 .5
+Pils|200 .6 .5
+Rotwein|200 .5 .4
+Sekt|200 1 .8
+Weißwein|200 .5 .4
+Weizenbier|500 1.5 1.3`;
+// Tabelle 3 (B. Braun): Name | Menge mit 1 KE/BE = 10 bis 12 g KH, gerechnet mit 11 g
+const T3=`Weizenmehl|15
+Roggenvollkornmehl|20
+Weizenvollkornmehl|20
+Roggenmehl|15
+Kartoffelstärke|15
+Maisstärke|15
+Paniermehl|15
+Weizengries|15
+Cornflakes|15
+Haferflocken|20
+Reis, roh|15
+Reis, gekocht|50
+Teigwaren, roh|15
+Teigwaren, gekocht|50
+Knäckebrot|20
+Weizenmischbrot|30
+Pumpernickel|30
+Roggenvollkornbrot|30
+Salzstangen|15
+Brötchen|25
+Zwiebäcke|20
+Toastbrot (Weizen)|25
+Fladenbrot|25
+Butterkekse, Hartkekse|35
+Croissant|45
+Käse-Sahne-Torte|33
+Sandkuchen|25
+Apfelkuchen (Rührteig)|30
+Schwarzwälder Kirschtorte|30
+Buttermilch|250
+Kefir|250
+Joghurt|250
+Milch|250
+Kartoffel|80
+Knödel|50
+Kartoffelpüree|100
+Kroketten|40
+Pommes frites|35
+Kartoffelchips|30
+Ananas|80
+Apfel|100
+Apfelsine|130
+Aprikosen|130
+Banane|60
+Birne|90
+Erdbeeren|200
+Pampelmuse/Grapefruit|130
+Blau-/Heidelbeeren|170
+Himbeeren|200
+Brombeeren|200
+Johannisbeeren, rot|230
+Johannisbeeren, schwarz|170
+Kirschen, sauer|120
+Kirschen|90
+Kiwi|110
+Mandarinen|120
+Pfirsich|130
+Pflaumen|100
+Stachelbeeren|150
+Wassermelone|150
+Weintrauben|80
+Trockenobst, gemischt|20
+Apfelsaft|100
+Orangensaft|100
+Grapefruitsaft|150
+Johannisbeersaft, rot, gezuckert|100
+Johannisbeersaft, schwarz, gezuckert|100
+Karottensaft|200
+Rote-Bete-Saft|150
+Hülsenfrüchte, roh|22.5
+Hülsenfrüchte, gekocht|75
+Erbsen, grün|80
+Maiskörner|65
+Rote Bete|140
+Erdnüsse|60
+Mandeln|75
+Walnüsse|85
+Haselnüsse|90
+Kokosnuss, frisch|120
+Paranüsse|170
+Cashewnüsse|40
+Kastanien/Maronen|30
+Duplo, Ferrero|18
+Gummibärchen, Haribo|12
+Hanuta, Ferrero|23
+Lila Pause, Milka|19
+Milky Way|15
+Vollmilchschokolade|20
+After Eight, Nestlé|16
+Schokokuss|14
+Mon Cherié, Ferrero|22
+Ferrero Rocher|26
+Ferrero Küsschen|27
+Raffaelo, Ferrero|30
+Ketchup|40
+Nuss-Nougat-Creme|20
+Konfitüre|20
+Honig|15
+Speiseeis/Fruchteis|40
+Milcheis|40
+Sahneeis|40`;
+const CATS0=[...new Set([...Object.keys(TABLE).flatMap(c=>c==='Milch und Milchprodukte'?['Trockenobst','Nüsse',c]:[c]),...Object.keys(MORE)])];
 const OWN='Eigene Produkte',$=i=>document.getElementById(i);
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const BASE=[];
+const mk=(cat,name,per,portion='',alias='',unit='g')=>({id:'b-'+norm(cat).slice(0,3)+'-'+norm(name).replace(/[^a-z0-9]+/g,'-'),name,portion:portion&&!portion.includes('=')?portion+(/[a-z]/i.test(portion)?'':' Stück')+(per?` = ${per} ${unit}`:''):portion,alias,unit,cat,src:per?[{n:'VDBD',per:+per}]:[]});
+const BASE=[...Object.entries(TABLE).flatMap(([cat,t])=>t.split('\n').map(l=>{const[n,...r]=l.split('|');return mk(cat,n,...r)})),...Object.entries(MORE).flatMap(([cat,t])=>t.split('\n').map(l=>{const[n,...r]=l.split('|');return mk(cat,n,0,...r)}))];
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,byName=new Map;for(const f of BASE)if(!byName.has(f.name))byName.set(f.name,f);
+const addSrc=(n,t,f)=>t.split('\n').forEach(l=>{const[name,v]=l.split('|'),b=byName.get(name);if(!b)throw Error('Unbekannt: '+name);b.src.push({n,per:10/f(v)})});
+addSrc('STADA',T2,v=>mean(v.split(';').map(x=>{const[g,ke,be]=x.split(' ').map(Number);return mean(be?[ke*10,be*12]:[ke*10])/g})));
+addSrc('B. Braun',T3,v=>11/v);
+// Mittelwert über die Kohlenhydrate je Gramm, dann zurück auf „Menge mit 10 g KH“
+for(const f of BASE)f.per=Math.round(100/mean(f.src.map(x=>10/x.per)))/10;
 const wide=f=>f.src?.length>1&&!f.changed&&Math.max(...f.src.map(x=>x.per))/Math.min(...f.src.map(x=>x.per))>1.5;
 const recText=f=>`Richtwert aus einem Standardrezept: ${f.rec.map(([id,g])=>`${g} g ${BASEMAP.get(id).name.split(/[,(\/]/)[0].trim()}`).join(', ')}. Fertig gewogen ${f.w} g, das sind ${f.cnt} ${f.cnt===1?'Portion':'Portionen'}. Rezepte unterscheiden sich, mit deinen eigenen Mengen wird es genauer.`;
 const srcText=f=>f.off?OFFNOTE+(f.dev?` Zu diesem Produkt gibt es dort verschiedene Werte, von ${f.size} g je 100 ${f.unit}.`:'')+` Strichcode ${f.codes[0]}`:f.rec?recText(f):f.bls?`Quelle: BLS 4.0, ${fmt(BASEMAP.get(f.id).per?1000/BASEMAP.get(f.id).per:0)} g KH je 100 g essbarer Anteil`:!f.src?.length?'':(f.src.length>1?'Mittelwert aus ':'Quelle: ')+f.src.map(x=>`${x.n} ${fmt(x.per)} ${f.unit}`).join(', ');
